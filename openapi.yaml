@@ -1,0 +1,362 @@
+openapi: 3.0.3
+info:
+  title: Product Catalog API
+  version: 1.0.0
+  description: API for retrieving products with authentication, pagination, and filtering.
+
+servers:
+  - url: /api/v1
+
+tags:
+  - name: Auth
+    description: Operations related to authentication
+  - name: Product
+    description: Product catalog operations
+  - name: Filter
+    description: Retrieve available filtering values
+
+paths:
+  /auth/telegram:
+    post:
+      summary: Authenticate user via Telegram WebApp initData
+      operationId: authenticateWithTelegram
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid or expired Telegram initData
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      operationId: refreshAccessToken
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid or expired refresh token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /products:
+    get:
+      summary: Get paginated list of products
+      operationId: getProducts
+      tags: [Product]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 0
+          description: Zero-based page index
+        - in: query
+          name: size
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+          description: Number of items per page (max 50)
+        - in: query
+          name: sort
+          schema:
+            type: string
+          description: Field to sort by (e.g., price, brandName)
+        - in: query
+          name: direction
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+          description: "Sort direction: 'asc' for ascending, 'desc' for descending"
+        - in: query
+          name: brandName
+          schema:
+            type: string
+        - in: query
+          name: vendorCode
+          schema:
+            type: string
+        - in: query
+          name: supplier
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+        - in: query
+          name: gender
+          schema:
+            type: string
+        - in: query
+          name: age
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated list of products
+          headers:
+            X-Total-Count:
+              description: Total number of items
+              schema:
+                type: integer
+            X-Total-Pages:
+              description: Total number of pages
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductResponse'
+
+  /suppliers:
+    get:
+      summary: Get available supplier values
+      operationId: getSuppliers
+      tags: [Filter]
+      responses:
+        '200':
+          description: List of supplier names
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+
+  /categories:
+    get:
+      summary: Get available category values
+      operationId: getCategories
+      tags: [Filter]
+      responses:
+        '200':
+          description: List of product categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+
+  /genders:
+    get:
+      summary: Get available gender values
+      operationId: getGenders
+      tags: [Filter]
+      responses:
+        '200':
+          description: List of gender filter values
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+
+  /ages:
+    get:
+      summary: Get available age values
+      operationId: getAges
+      tags: [Filter]
+      responses:
+        '200':
+          description: List of age ranges
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+
+  /brands:
+    get:
+      summary: Get available brand names
+      operationId: getBrands
+      tags: [Filter]
+      responses:
+        '200':
+          description: List of brand names
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        initData:
+          type: string
+          description: Telegram WebApp initData string, URL-encoded
+      required: [initData]
+
+    RefreshRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+      required: [refreshToken]
+
+    AuthResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+          format: int64
+          description: Token expiry in seconds
+      required: [accessToken, refreshToken, expiresIn]
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+        message:
+          type: string
+        code:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+      required: [status, message, code, timestamp]
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        price:
+          $ref: '#/components/schemas/Price'
+        vendorCode:
+          type: string
+        brandName:
+          type: string
+        packageQuantity:
+          type: integer
+        photos:
+          type: array
+          items:
+            type: string
+        sizes:
+          type: array
+          items:
+            type: string
+        supplier:
+          type: string
+        sale:
+          type: boolean
+          default: false
+        category:
+          type: string
+        gender:
+          type: string
+        age:
+          type: string
+      required:
+        - id
+        - price
+        - vendorCode
+        - brandName
+        - packageQuantity
+        - photos
+        - sizes
+        - supplier
+
+    Price:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: float
+        currency:
+          type: string
+          pattern: '^[A-Z]{3}$'
+          description: 3-letter ISO 4217 currency code
+      required: [amount, currency]
+
+    PaginatedProductResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+      required: [content, page, size, totalElements, totalPages]

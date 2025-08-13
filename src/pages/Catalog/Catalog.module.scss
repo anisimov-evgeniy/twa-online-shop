@@ -1,0 +1,51 @@
+.wrapper { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.filters {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.sortBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-container);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03) inset;
+}
+.sortLabel {
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.sortSelect :global(.ant-select-selector) { min-width: 160px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 240px);
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.pagination { display: flex; justify-content: center; padding-block: clamp(8px, 2vw, 12px); }
+:global(.ant-select) { color: var(--color-text); }
+
+@media (max-width: 720px) {
+  .toolbar { grid-template-columns: 1fr; }
+  .sortBox { width: 95%; justify-content: space-between; }
+}
+
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }

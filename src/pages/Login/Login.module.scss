@@ -1,0 +1,32 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: calc(env(safe-area-inset-top, 0) + clamp(12px, 3vw, 24px))
+  clamp(12px, 3vw, 24px)
+  calc(env(safe-area-inset-bottom, 0) + clamp(12px, 3vw, 24px));
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-bg-container);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.title {
+  text-align: center;
+  margin: 0 0 8px;
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .card {
+    max-width: 100%;
+  }
+}
