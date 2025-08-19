@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import WebApp from '@twa-dev/sdk';
 import { authApi } from '@/shared/api/client';
 import { useIsTelegram } from './useIsTelegram';
+import { t } from 'i18next';
 
 export function useTelegramAuth() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export function useTelegramAuth() {
           (user?.first_name && user?.last_name && `${user.first_name} ${user.last_name}`) ||
           user?.first_name ||
           user?.username ||
-          'Гость';
+          t('common.guest');
         localStorage.setItem('username', name);
       });
     }
