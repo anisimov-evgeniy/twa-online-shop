@@ -1,4 +1,6 @@
-.wrapper { padding: clamp(8px, 2vw, 16px); }
+.wrapper {
+  padding: clamp(8px, 2vw, 16px);
+}
 
 .grid {
   display: grid;
@@ -7,8 +9,16 @@
   align-items: stretch;
 }
 
-@media (min-width: 520px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 
 .tileLink {
   height: 100%;
@@ -28,22 +38,41 @@
   border-radius: 16px;
   background: var(--color-bg-container);
   border: 1px solid var(--color-border);
-  box-shadow: 0 1px 0 rgba(0,0,0,.03) inset;
-  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03) inset;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
   color: var(--color-text);
 
-  &:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.06); }
-  &:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-  &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(64,150,255,.25); }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+  }
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(64, 150, 255, 0.25);
+  }
 }
 
 .iconWrapper {
-  width: 56px; height: 56px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform .15s ease;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
 }
 
-.tile:hover .iconWrapper { transform: scale(1.06); }
+.tile:hover .iconWrapper {
+  transform: scale(1.06);
+}
 
 .label {
   text-align: center;
@@ -57,5 +86,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .iconWrapper { transition: none; }
+  .tile,
+  .iconWrapper {
+    transition: none;
+  }
 }

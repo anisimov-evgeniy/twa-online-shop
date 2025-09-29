@@ -4,6 +4,7 @@ import WebApp from '@twa-dev/sdk';
 import Header from '@/entities/header/Header.tsx';
 import { useTelegramAuth } from '@/features/auth/useTelegramAuth';
 import styles from './AppLayout.module.scss';
+import DebugPanel from '@/entities/debug/DebugPanel.tsx';
 
 export default function AppLayout() {
   useTelegramAuth();
@@ -24,6 +25,7 @@ export default function AppLayout() {
       <footer className={styles.footer}>
         <Link to="/about">О компании</Link>
       </footer>
+      <DebugPanel />
     </div>
   );
 }

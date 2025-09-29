@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useMemo, useState } from 'react';
 import { Select, Pagination, Segmented } from 'antd';
 import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
@@ -12,17 +13,19 @@ import {
 } from '@/entities/product/queries';
 import { useTranslation } from 'react-i18next';
 import styles from './Catalog.module.scss';
+import { useLog } from '@/entities/debug/context/LogContext.tsx';
 
 type SortDir = 'asc' | 'desc';
-type SortField = 'brandName' | 'price' | 'createdAt' | 'name';
+type SortField =  'updateDateTime' | 'price' | 'brandName';
 
 export default function Catalog() {
   const { t } = useTranslation();
+  const { addLog } = useLog();
 
   const [page, setPage] = useState(1); // antd пагинация 1-based
   const [size, setSize] = useState(10);
 
-  const [sortField, setSortField] = useState<SortField>('brandName');
+  const [sortField, setSortField] = useState<SortField>('updateDateTime');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
 
   const [filters, setFilters] = useState<{
@@ -41,6 +44,12 @@ export default function Catalog() {
     ...filters,
   });
 
+  useEffect(() => {
+    if (data?.pages) {
+        addLog("Total pages: " + data?.pages)
+    }
+  }, [data?.pages]);
+
   const brands = useBrands().data ?? [];
   const suppliers = useSuppliers().data ?? [];
   const categories = useCategories().data ?? [];
@@ -49,10 +58,9 @@ export default function Catalog() {
 
   const sortOptions = useMemo(
     () => [
+      { value: 'updateDateTime', label: t('sort.newest') },
       { value: 'brandName', label: t('sort.brand') },
-      { value: 'name', label: t('sort.name') },
       { value: 'price', label: t('sort.price') },
-      { value: 'createdAt', label: t('sort.newest') },
     ],
     [t],
   );

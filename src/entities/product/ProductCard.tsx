@@ -6,6 +6,7 @@ type Product = {
   brandName: string;
   vendorCode: string;
   photos?: string[];
+  sizes?: string[];
   price?: { amount: number; currency: string };
 };
 
@@ -22,6 +23,7 @@ export default function ProductCard({ p }: { p: Product }) {
         <div className={styles.brand} title={p.brandName}>
           {p.brandName}
         </div>
+        <div className={styles.sizes}>{p.sizes?.join(' ')}</div>
         <div className={styles.vendor}>{p.vendorCode}</div>
         <div className={styles.price}>
           {p.price?.amount} {p.price?.currency === 'RUB' ? '₽' : p.price?.currency}

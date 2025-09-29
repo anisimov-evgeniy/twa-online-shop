@@ -1,8 +1,22 @@
 {
-  "brands": [{"id":"nike","name":"Nike"},{"id":"adidas","name":"Adidas"}],
-  "suppliers": [{"id":"w1","name":"Склад №1"},{"id":"w2","name":"Склад №2"}],
-  "categories": [{"id":"clothes","name":"Одежда"},{"id":"lingerie","name":"Бельё"}],
-  "genders": [{"id":"male","name":"Муж"},{"id":"female","name":"Жен"}],
-  "ages": [{"id":"adult","name":"Взрослые"},{"id":"kids","name":"Дети"}]
+  "brands": [
+    { "id": "nike", "name": "Nike" },
+    { "id": "adidas", "name": "Adidas" }
+  ],
+  "suppliers": [
+    { "id": "w1", "name": "Склад №1" },
+    { "id": "w2", "name": "Склад №2" }
+  ],
+  "categories": [
+    { "id": "clothes", "name": "Одежда" },
+    { "id": "lingerie", "name": "Бельё" }
+  ],
+  "genders": [
+    { "id": "male", "name": "Муж" },
+    { "id": "female", "name": "Жен" }
+  ],
+  "ages": [
+    { "id": "adult", "name": "Взрослые" },
+    { "id": "kids", "name": "Дети" }
+  ]
 }
-

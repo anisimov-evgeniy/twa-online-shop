@@ -6,6 +6,7 @@ import ThemeProvider from '@/app/providers/ThemeProvider';
 import '@/shared/i18n';
 
 import '@/shared/styles/global.scss';
+import { LogProvider } from '@/entities/debug/context/LogContext.tsx';
 
 async function enableMocks() {
   if (import.meta.env.VITE_USE_MOCKS === 'true') {
@@ -19,7 +20,9 @@ enableMocks().then(() => {
     <React.StrictMode>
       <ThemeProvider>
         <QueryProvider>
-          <AppRouter />
+          <LogProvider>
+            <AppRouter />
+          </LogProvider>
         </QueryProvider>
       </ThemeProvider>
     </React.StrictMode>,

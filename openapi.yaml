@@ -1,11 +1,11 @@
 openapi: 3.0.3
 info:
   title: Product Catalog API
-  version: 1.0.0
+  version: 0.1.0
   description: API for retrieving products with authentication, pagination, and filtering.
 
 servers:
-  - url: /api/v1
+  - url: /api/v0.1.0
 
 tags:
   - name: Auth
@@ -147,18 +147,13 @@ paths:
       tags: [Filter]
       responses:
         '200':
-          description: List of supplier names
+          description: List of suppliers
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                    name:
-                      type: string
+                  $ref: '#/components/schemas/Supplier'
 
   /categories:
     get:
@@ -216,7 +211,7 @@ paths:
                   type: object
                   properties:
                     id:
-                      type: string
+                      type: integer
                     name:
                       type: string
 
@@ -295,13 +290,40 @@ components:
       properties:
         id:
           type: integer
-        price:
-          $ref: '#/components/schemas/Price'
         vendorCode:
           type: string
         brandName:
           type: string
         packageQuantity:
+          type: integer
+        supplier:
+          $ref: '#/components/schemas/Supplier'
+        category:
+          type: string
+        gender:
+          type: string
+        age:
+          type: string
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Variant'
+      required:
+        - id
+        - vendorCode
+        - brandName
+        - packageQuantity
+        - supplier
+        - variants
+
+    Variant:
+      type: object
+      properties:
+        id:
+          type: integer
+        price:
+          $ref: '#/components/schemas/Price'
+        stock:
           type: integer
         photos:
           type: array
@@ -311,33 +333,39 @@ components:
           type: array
           items:
             type: string
-        supplier:
-          type: string
         sale:
           type: boolean
           default: false
-        category:
-          type: string
-        gender:
-          type: string
-        age:
-          type: string
+        new:
+          type: boolean
+          default: false
       required:
         - id
         - price
-        - vendorCode
-        - brandName
-        - packageQuantity
+        - stock
         - photos
         - sizes
-        - supplier
+
+    Supplier:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        ui_text:
+          type: string
+      required:
+        - id
+        - name
+        - ui_text
 
     Price:
       type: object
       properties:
         amount:
           type: number
-          format: float
+          format: double
         currency:
           type: string
           pattern: '^[A-Z]{3}$'

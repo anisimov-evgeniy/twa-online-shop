@@ -5,9 +5,8 @@
 
   background: var(--color-bg);
   color: var(--color-text);
-  padding: calc(env(safe-area-inset-top, 0) + clamp(12px, 3vw, 24px))
-  clamp(12px, 3vw, 24px)
-  calc(env(safe-area-inset-bottom, 0) + clamp(12px, 3vw, 24px));
+  padding: calc(env(safe-area-inset-top, 0) + clamp(12px, 3vw, 24px)) clamp(12px, 3vw, 24px)
+    calc(env(safe-area-inset-bottom, 0) + clamp(12px, 3vw, 24px));
 }
 
 .card {

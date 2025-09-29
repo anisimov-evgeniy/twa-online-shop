@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { productApi, filterApi } from '@/shared/api/client';
+import { filterApi, productApi } from '@/shared/api/client';
+import { useLog } from '@/entities/debug/context/LogContext.tsx';
 
 export function useProducts(params: {
   page: number;
@@ -13,59 +14,91 @@ export function useProducts(params: {
   gender?: string;
   age?: string;
 }) {
+  const { addLog } = useLog();
+
   return useQuery({
     queryKey: ['products', params],
-    queryFn: () =>
-      productApi
-        .getProducts(
-          params.page,
-          params.size,
-          params.sort,
-          params.direction,
-          params.brandName,
-          params.vendorCode,
-          params.supplier,
-          params.category,
-          params.gender,
-          params.age,
-        )
-        .then((r) => ({
-          body: r.data,
-          total: Number(r.headers['x-total-count'] ?? r.data.totalElements ?? 0),
-          pages: Number(r.headers['x-total-pages'] ?? r.data.totalPages ?? 0),
-        })),
+    queryFn: async () => {
+      addLog(`Fetching products with params: ${JSON.stringify(params)}`);
+      let productsResponse = await productApi.getProducts(
+        params.page,
+        params.size,
+        params.sort,
+        params.direction,
+        params.brandName,
+        params.vendorCode,
+        params.supplier,
+        params.category,
+        params.gender,
+        params.age,
+      );
+      return {
+        body: productsResponse.data,
+        total: Number(
+          productsResponse.headers['x-total-count'] ?? productsResponse.data.totalElements ?? 0,
+        ),
+        pages: Number(
+          productsResponse.headers['x-total-pages'] ?? productsResponse.data.totalPages ?? 0,
+        ),
+      };
+    },
     refetchOnWindowFocus: false,
   });
 }
 
-export const useBrands = () =>
-  useQuery({
+export const useBrands = () => {
+  const { addLog } = useLog();
+  return useQuery({
     queryKey: ['brands'],
-    queryFn: () => filterApi.getBrands().then((r) => r.data),
+    queryFn: async () => {
+      addLog(`Fetching brands`);
+      return (await filterApi.getBrands()).data;
+    },
     refetchOnWindowFocus: false,
   });
-export const useSuppliers = () =>
-  useQuery({
+};
+export const useSuppliers = () => {
+  const { addLog } = useLog();
+  return useQuery({
     queryKey: ['suppliers'],
-    queryFn: () => filterApi.getSuppliers().then((r) => r.data),
+    queryFn: async () => {
+      addLog(`Fetching suppliers`);
+      return (await filterApi.getSuppliers()).data;
+    },
     refetchOnWindowFocus: false,
   });
-export const useCategories = () =>
-  useQuery({
+};
+export const useCategories = () => {
+  const { addLog } = useLog();
+  return useQuery({
     queryKey: ['categories'],
-    queryFn: () => filterApi.getCategories().then((r) => r.data),
+    queryFn: async () => {
+      addLog(`Fetching categories`);
+      return (await filterApi.getCategories()).data;
+    },
     refetchOnWindowFocus: false,
   });
-export const useGenders = () =>
-  useQuery({
+};
+export const useGenders = () => {
+  const { addLog } = useLog();
+  return useQuery({
     queryKey: ['genders'],
-    queryFn: () => filterApi.getGenders().then((r) => r.data),
+    queryFn: async () => {
+      addLog(`Fetching genders`);
+      return (await filterApi.getGenders()).data;
+    },
     refetchOnWindowFocus: false,
-    staleTime: 1000 * 60 * 60,
   });
-export const useAges = () =>
-  useQuery({
+};
+
+export const useAges = () => {
+  const { addLog } = useLog();
+  return useQuery({
     queryKey: ['ages'],
-    queryFn: () => filterApi.getAges().then((r) => r.data),
+    queryFn: async () => {
+      addLog(`Fetching ages`);
+      return (await filterApi.getAges()).data;
+    },
     refetchOnWindowFocus: false,
   });
+};

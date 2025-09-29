@@ -5,11 +5,13 @@
   overflow: hidden;
   background: var(--color-bg-container);
   color: var(--color-text);
-  transition: transform .12s ease, box-shadow .12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -17,7 +19,7 @@
   width: 100%;
   aspect-ratio: 4/3;
   object-fit: cover;
-  background: linear-gradient(0deg, rgba(0,0,0,.02), rgba(0,0,0,.02));
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.02));
 }
 
 .body {
@@ -34,8 +36,16 @@
   text-overflow: ellipsis;
 }
 
+.sizes {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .vendor {
-  font-size: .9rem;
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
   margin-bottom: 8px;
 }
@@ -47,5 +57,7 @@
 }
 
 @media (max-width: 480px) {
-  .card { width: 100%; }
+  .card {
+    width: 100%;
+  }
 }

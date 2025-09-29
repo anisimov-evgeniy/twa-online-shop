@@ -32,7 +32,7 @@ export default function Header() {
   const showBack = pathname !== '/' && pathname !== '/login';
 
   return (
-    <header className={styles.topbar}>
+    <header key={fullName} className={styles.topbar}>
       <div className={styles.left}>
         {showBack ? (
           <Button className={styles.backBtn} icon={<LeftOutlined />} onClick={() => navigate(-1)} />

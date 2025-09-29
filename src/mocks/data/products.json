@@ -6,7 +6,7 @@
     "brandName": "Nike",
     "packageQuantity": 1,
     "photos": ["/images/placeholder.png"],
-    "sizes": ["S","M","L"],
+    "sizes": ["S", "M", "L"],
     "supplier": "Склад №2",
     "sale": true,
     "category": "Одежда",
